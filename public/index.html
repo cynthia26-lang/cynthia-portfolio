@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cynthia Armstrong - Portfolio</title>
+    <style>
+        /* Custom Color Palette */
+        :root {
+          --primary-bg: #f6e1d6;
+          --secondary-bg: #b3b4b0;
+          --dark-text: #282828;
+          --accent-pink: #ed6094;
+          --light-bg: #f5f3ee;
+          --white: #ffffff;
+          --shadow: rgba(40, 40, 40, 0.1);
+          --shadow-hover: rgba(40, 40, 40, 0.2);
+          --gradient-primary: linear-gradient(135deg, var(--primary-bg), var(--light-bg));
+          --gradient-accent: linear-gradient(135deg, var(--accent-pink), #ff7bb3);
+        }
+
+        /* Reset and Base Styles */
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        body {
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+          color: var(--dark-text);
+          line-height: 1.6;
+          scroll-behavior: smooth;
+        }
+
+        .portfolio-container {
+          background: var(--gradient-primary);
+          min-height: 100vh;
+        }
+
+        .container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 2rem;
+        }
+
+        /* Glass Morphism Effect */
+        .glass-card {
+          background: rgba(255, 255, 255, 0.25);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          border: 1px solid rgba(255, 255, 255, 0.3);
+          border-radius: 20px;
+          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+          transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+          border-color: rgba(237, 96, 148, 0.4);
+        }
+
+        .glass-header {
+          position: fixed;
+          top: 0;
+          width: 100%;
+          z-index: 1000;
+          background: rgba(255, 255, 255, 0.1);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+          padding: 1rem 0;
+        }
+
+        .glass-header .container {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+
+        .nav-title {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: var(--dark-text);
+        }
+
+        /* Typewriter Effect */
+        .typewriter {
+          display: inline-block;
+          min-height: 2.5rem;
+        }
+
+        .cursor {
+          display: inline-block;
+          animation: blink 1s infinite;
+          color: var(--accent-pink);
+          font-weight: 300;
+          margin-left: 2px;
+        }
+
+        @keyframes blink {
+          0%, 50% { opacity: 1; }
+          51%, 100% { opacity: 0; }
+        }
+
+        /* Buttons */
+        .btn-primary {
+          background: var(--gradient-accent);
+          color: white;
+          padding: 0.75rem 1.5rem;
+          border-radius: 50px;
+          text-decoration: none;
+          font-weight: 600;
+          font-size: 0.95rem;
+          transition: all 0.3s ease;
+          border: none;
+          cursor: pointer;
+          display: inline-block;
+          box-shadow: 0 4px 15px rgba(237, 96, 148, 0.3);
+        }
+
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(237, 96, 148, 0.4);
+          filter: brightness(1.1);
+        }
+
+        .btn-secondary {
+          background: transparent;
+          color: var(--dark-text);
+          padding: 0.75rem 1.5rem;
+          border: 2px solid var(--accent-pink);
+          border-radius: 50px;
+          text-decoration: none;
+          font-weight: 600;
+          font-size: 0.95rem;
+          transition: all 0.3s ease;
+          display: inline-block;
+        }
+
+        .btn-secondary:hover {
+          background: var(--accent-pink);
+          color: white;
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(237, 96, 148, 0.3);
+        }
+
+        /* Hero Section */
+        .hero-section {
+          padding: 8rem 2rem 4rem;
+          text-align: center;
+          background: var(--gradient-primary);
+          position: relative;
+          overflow: hidden;
+        }
+
+        .hero-section::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: radial-gradient(circle at 30% 20%, rgba(237, 96, 148, 0.1) 0%, transparent 50%),
+                      radial-gradient(circle at 70% 80%, rgba(179, 180, 176, 0.1) 0%, transparent 50%);
+          pointer-events: none;
+        }
+
+        .hero-content {
+          position: relative;
+          z-index: 2;
+        }
+
+        .hero-title {
+          font-size: clamp(3rem, 8vw, 5rem);
+          font-weight: 800;
+          margin-bottom: 1rem;
+          background: linear-gradient(135deg, var(--dark-text), var(--accent-pink));
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+
+        .hero-subtitle {
+          font-size: clamp(1.25rem, 4vw, 1.75rem);
+          font-weight: 500;
+          color: var(--dark-text);
+          margin-bottom: 2rem;
+          opacity: 0.8;
+          min-height: 2.5rem;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        .contact-info {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 1rem;
+          margin-bottom: 2.5rem;
+          flex-wrap: wrap;
+        }
+
+        .contact-link {
+          color: var(--accent-pink);
+          text-decoration: none;
+          font-weight: 500;
+          transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+          color: var(--dark-text);
+          transform: scale(1.05);
+        }
+
+        .divider {
+          color: var(--secondary-bg);
+          font-weight: 300;
+        }
+
+        .phone {
+          color: var(--dark-text);
+          font-weight: 500;
+        }
+
+        .hero-buttons {
+          display: flex;
+          justify-content: center;
+          gap: 1rem;
+          flex-wrap: wrap;
+        }
+
+        /* Section Styling */
+        .section-header {
+          text-align: center;
+          margin-bottom: 3rem;
+        }
+
+        .section-title {
+          font-size: clamp(2rem, 5vw, 2.5rem);
+          font-weight: 700;
+          margin-bottom: 0.5rem;
+          color: var(--dark-text);
+        }
+
+        .section-subtitle {
+          font-size: 1.1rem;
+          color: var(--accent-pink);
+          font-weight: 500;
+        }
+
+        /* About Section */
+        .about-section {
+          padding: 4rem 0;
+          background: var(--light-bg);
+        }
+
+        .about-content {
+          max-width: 1000px;
+          margin: 0 auto;
+        }
+
+        .about-description {
+          font-size: 1.1rem;
+          line-height: 1.8;
+          margin-bottom: 3rem;
+          text-align: center;
+          color: var(--dark-text);
+          opacity: 0.9;
+        }
+
+        .specializations-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 2rem;
+        }
+
+        .specialization-card {
+          padding: 2rem;
+          text-align: center;
+        }
+
+        .specialization-card h3 {
+          font-size: 1.3rem;
+          font-weight: 600;
+          margin-bottom: 1.5rem;
+          color: var(--dark-text);
+        }
+
+        .skill-tags {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+          justify-content: center;
+        }
+
+        .skill-tag {
+          background: var(--accent-pink);
+          color: white;
+          padding: 0.5rem 1rem;
+          border-radius: 25px;
+          font-size: 0.9rem;
+          font-weight: 500;
+        }
+
+        .results-stats {
+          display: flex;
+          justify-content: center;
+          gap: 2rem;
+        }
+
+        .stat {
+          text-align: center;
+        }
+
+        .stat-number {
+          display: block;
+          font-size: 2rem;
+          font-weight: 700;
+          color: var(--accent-pink);
+        }
+
+        .stat-label {
+          font-size: 0.9rem;
+          color: var(--dark-text);
+          opacity: 0.8;
+        }
+
+        .cert-highlight {
+          text-align: center;
+        }
+
+        .cert-number {
+          display: block;
+          font-size: 2.5rem;
+          font-weight: 700;
+          color: var(--accent-pink);
+        }
+
+        .cert-text {
+          display: block;
+          font-weight: 600;
+          margin-bottom: 0.5rem;
+        }
+
+        .cert-source {
+          font-size: 0.9rem;
+          opacity: 0.8;
+        }
+
+        /* Experience Section */
+        .experience-section {
+          padding: 4rem 0;
+          background: var(--gradient-primary);
+        }
+
+        .experience-card {
+          padding: 2.5rem;
+          max-width: 800px;
+          margin: 0 auto;
+        }
+
+        .experience-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 2rem;
+          flex-wrap: wrap;
+          gap: 1rem;
+        }
+
+        .job-title {
+          font-size: 1.5rem;
+          font-weight: 700;
+          margin-bottom: 0.5rem;
+          color: var(--dark-text);
+        }
+
+        .company {
+          font-size: 1.2rem;
+          color: var(--accent-pink);
+          font-weight: 600;
+          margin-bottom: 0.5rem;
+        }
+
+        .job-type {
+          background: var(--accent-pink);
+          color: white;
+          padding: 0.3rem 1rem;
+          border-radius: 20px;
+          font-size: 0.8rem;
+          font-weight: 500;
+        }
+
+        .job-duration {
+          font-weight: 600;
+          color: var(--dark-text);
+        }
+
+        .achievements h5 {
+          font-size: 1.1rem;
+          font-weight: 600;
+          margin-bottom: 1rem;
+          color: var(--dark-text);
+        }
+
+        .achievement-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 1rem;
+          margin-bottom: 2rem;
+        }
+
+        .achievement-item {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          padding: 0.75rem;
+          background: rgba(237, 96, 148, 0.1);
+          border-radius: 12px;
+          transition: all 0.3s ease;
+        }
+
+        .achievement-item:hover {
+          background: rgba(237, 96, 148, 0.15);
+          transform: translateX(5px);
+        }
+
+        .achievement-icon {
+          font-size: 1.2rem;
+        }
+
+        .experience-footer {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 1rem;
+          border-top: 1px solid rgba(255, 255, 255, 0.3);
+          padding-top: 1.5rem;
+        }
+
+        .tech-stack {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+        }
+
+        .tech-tag {
+          background: var(--secondary-bg);
+          color: var(--dark-text);
+          padding: 0.3rem 0.8rem;
+          border-radius: 15px;
+          font-size: 0.8rem;
+          font-weight: 500;
+        }
+
+        .impact-stats {
+          display: flex;
+          gap: 2rem;
+        }
+
+        .impact-stat {
+          text-align: center;
+        }
+
+        .impact-number {
+          display: block;
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: var(--accent-pink);
+        }
+
+        .impact-label {
+          font-size: 0.8rem;
+          color: var(--dark-text);
+          opacity: 0.7;
+        }
+
+        /* Projects Section */
+        .projects-section {
+          padding: 4rem 0;
+          background: var(--light-bg);
+        }
+
+        .project-filters {
+          display: flex;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+          margin-bottom: 3rem;
+          background: rgba(255, 255, 255, 0.5);
+          padding: 0.5rem;
+          border-radius: 50px;
+          backdrop-filter: blur(10px);
+          width: fit-content;
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .filter-btn {
+          padding: 0.75rem 1.25rem;
+          border: none;
+          background: transparent;
+          color: var(--dark-text);
+          font-weight: 500;
+          border-radius: 25px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          font-size: 0.9rem;
+        }
+
+        .filter-btn:hover {
+          background: rgba(237, 96, 148, 0.1);
+        }
+
+        .filter-btn.active {
+          background: var(--accent-pink);
+          color: white;
+          box-shadow: 0 4px 15px rgba(237, 96, 148, 0.3);
+        }
+
+        .projects-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+          gap: 2rem;
+        }
+
+        .project-card {
+          padding: 2rem;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .project-header {
+          margin-bottom: 1rem;
+        }
+
+        .category-badge {
+          padding: 0.4rem 1rem;
+          border-radius: 20px;
+          font-size: 0.8rem;
+          font-weight: 600;
+        }
+
+        .badge-blue { background: #dbeafe; color: #1e40af; }
+        .badge-green { background: #dcfce7; color: #166534; }
+        .badge-purple { background: #e9d5ff; color: #7c3aed; }
+        .badge-pink { background: #fce7f3; color: #be185d; }
+        .badge-gray { background: #f3f4f6; color: #374151; }
+
+        .project-title {
+          font-size: 1.3rem;
+          font-weight: 700;
+          margin-bottom: 0.75rem;
+          color: var(--dark-text);
+        }
+
+        .project-description {
+          color: var(--dark-text);
+          opacity: 0.8;
+          margin-bottom: 1.5rem;
+          line-height: 1.6;
+        }
+
+        .project-tags {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+          margin-bottom: 1.5rem;
+        }
+
+        .project-tag {
+          background: var(--secondary-bg);
+          color: var(--dark-text);
+          padding: 0.3rem 0.8rem;
+          border-radius: 15px;
+          font-size: 0.8rem;
+          font-weight: 500;
+        }
+
+        .project-stats {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+          margin-bottom: 2rem;
+        }
+
+        .project-stat {
+          text-align: center;
+          padding: 1rem;
+          background: rgba(237, 96, 148, 0.1);
+          border-radius: 12px;
+        }
+
+        .stat-value {
+          display: block;
+          font-size: 1.2rem;
+          font-weight: 700;
+          color: var(--accent-pink);
+        }
+
+        .stat-desc {
+          font-size: 0.8rem;
+          color: var(--dark-text);
+          opacity: 0.8;
+        }
+
+        .project-actions {
+          display: flex;
+          gap: 1rem;
+        }
+
+        .project-actions .btn-primary {
+          flex: 1;
+          text-align: center;
+          padding: 0.75rem 1rem;
+          font-size: 0.9rem;
+        }
+
+        .no-github-notice {
+          padding: 0.75rem;
+          background: rgba(179, 180, 176, 0.1);
+          border-radius: 12px;
+          text-align: center;
+          color: var(--dark-text);
+          opacity: 0.7;
+          font-style: italic;
+          flex: 1;
+        }
+
+        /* Skills Section */
+        .skills-section {
+          padding: 4rem 0;
+          background: var(--gradient-primary);
+        }
+
+        .skill-tabs {
+          display: flex;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+          margin-bottom: 2rem;
+          background: rgba(255, 255, 255, 0.3);
+          padding: 0.5rem;
+          border-radius: 50px;
+          backdrop-filter: blur(10px);
+          width: fit-content;
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .skill-tab {
+          padding: 0.75rem 1.25rem;
+          border: none;
+          background: transparent;
+          color: var(--dark-text);
+          font-weight: 500;
+          border-radius: 25px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          font-size: 0.9rem;
+        }
+
+        .skill-tab:hover {
+          background: rgba(237, 96, 148, 0.1);
+        }
+
+        .skill-tab.active {
+          background: var(--accent-pink);
+          color: white;
+          box-shadow: 0 4px 15px rgba(237, 96, 148, 0.3);
+        }
+
+        .skills-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 1rem;
+          max-width: 800px;
+          margin: 0 auto;
+        }
+
+        .skill-item {
+          padding: 1rem;
+          text-align: center;
+          font-weight: 500;
+          transition: all 0.3s ease;
+          cursor: pointer;
+        }
+
+        .skill-item:hover {
+          transform: translateY(-3px);
+          background: rgba(237, 96, 148, 0.1);
+          border-color: var(--accent-pink);
+        }
+
+        /* Education Section */
+        .education-section {
+          padding: 4rem 0;
+          background: var(--light-bg);
+        }
+
+        .education-card {
+          padding: 2.5rem;
+          max-width: 800px;
+          margin: 0 auto;
+        }
+
+        .education-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 2rem;
+          flex-wrap: wrap;
+          gap: 1rem;
+        }
+
+        .education-badge {
+          background: #22c55e;
+          color: white;
+          padding: 0.3rem 1rem;
+          border-radius: 20px;
+          font-size: 0.8rem;
+          font-weight: 500;
+          margin-bottom: 1rem;
+          display: inline-block;
+        }
+
+        .degree-title {
+          font-size: 1.5rem;
+          font-weight: 700;
+          margin-bottom: 0.5rem;
+          color: var(--dark-text);
+        }
+
+        .institution {
+          font-size: 1.2rem;
+          color: var(--accent-pink);
+          font-weight: 600;
+          margin-bottom: 0.5rem;
+        }
+
+        .location {
+          color: var(--dark-text);
+          opacity: 0.7;
+        }
+
+        .education-duration {
+          font-weight: 600;
+          color: var(--dark-text);
+        }
+
+        .academic-focus h5 {
+          font-size: 1.1rem;
+          font-weight: 600;
+          margin-bottom: 1rem;
+          color: var(--dark-text);
+        }
+
+        .focus-areas {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+        }
+
+        .focus-tag {
+          background: var(--secondary-bg);
+          color: var(--dark-text);
+          padding: 0.5rem 1rem;
+          border-radius: 20px;
+          font-size: 0.9rem;
+          font-weight: 500;
+        }
+
+        /* Certifications Section */
+        .certifications-section {
+          padding: 4rem 0;
+          background: var(--gradient-primary);
+        }
+
+        .certifications-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+          gap: 1.5rem;
+        }
+
+        .certification-card {
+          padding: 1.5rem;
+          transition: all 0.3s ease;
+        }
+
+        .certification-card:hover {
+          transform: translateY(-5px) scale(1.02);
+        }
+
+        .cert-content {
+          display: flex;
+          align-items: flex-start;
+          gap: 1rem;
+        }
+
+        .cert-icon {
+          font-size: 1.5rem;
+          flex-shrink: 0;
+        }
+
+        .cert-text {
+          font-weight: 500;
+          line-height: 1.5;
+          color: var(--dark-text);
+        }
+
+        /* Leadership Section */
+        .leadership-section {
+          padding: 4rem 0;
+          background: var(--light-bg);
+        }
+
+        .leadership-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+          gap: 2rem;
+          margin-bottom: 3rem;
+        }
+
+        .leadership-card {
+          padding: 2rem;
+        }
+
+        .leadership-badge {
+          background: #8b5cf6;
+          color: white;
+          padding: 0.3rem 1rem;
+          border-radius: 20px;
+          font-size: 0.8rem;
+          font-weight: 500;
+          margin-bottom: 1rem;
+          display: inline-block;
+        }
+
+        .leadership-badge.member {
+          background: #ec4899;
+        }
+
+        .leadership-title {
+          font-size: 1.4rem;
+          font-weight: 700;
+          margin-bottom: 0.5rem;
+          color: var(--dark-text);
+        }
+
+        .organization {
+          font-size: 1.1rem;
+          color: var(--accent-pink);
+          font-weight: 600;
+          margin-bottom: 0.5rem;
+        }
+
+        .leadership-duration {
+          font-weight: 600;
+          color: var(--dark-text);
+          margin-bottom: 1rem;
+        }
+
+        .leadership-description {
+          margin-bottom: 1.5rem;
+          line-height: 1.6;
+          opacity: 0.9;
+        }
+
+        .impact-summary {
+          background: rgba(237, 96, 148, 0.1);
+          padding: 1rem;
+          border-radius: 12px;
+        }
+
+        .impact-summary h5 {
+          font-weight: 600;
+          margin-bottom: 0.5rem;
+          color: var(--dark-text);
+        }
+
+        .leadership-stats {
+          display: flex;
+          justify-content: center;
+          gap: 3rem;
+          flex-wrap: wrap;
+        }
+
+        .leadership-stat {
+          text-align: center;
+        }
+
+        .leadership-stat .stat-number {
+          display: block;
+          font-size: 2.5rem;
+          font-weight: 700;
+          color: var(--accent-pink);
+        }
+
+        .leadership-stat .stat-label {
+          color: var(--dark-text);
+          font-weight: 500;
+        }
+
+        /* Footer */
+        .footer-section {
+          padding: 3rem 0;
+          background: var(--dark-text);
+          color: white;
+        }
+
+        .footer-content {
+          text-align: center;
+        }
+
+        .footer-content .btn-primary {
+          margin-bottom: 2rem;
+        }
+
+        .footer-brand {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 0.5rem;
+          margin-bottom: 1rem;
+        }
+
+        .brand-logo {
+          width: 2rem;
+          height: 2rem;
+          border-radius: 50%;
+        }
+
+        .copyright {
+          opacity: 0.7;
+          font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+          .container {
+            padding: 0 1rem;
+          }
+          
+          .hero-section {
+            padding: 6rem 1rem 3rem;
+          }
+          
+          .specializations-grid {
+            grid-template-columns: 1fr;
+          }
+          
+          .projects-grid {
+            grid-template-columns: 1fr;
+          }
+          
+          .skills-grid {
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+          }
+          
+          .leadership-grid {
+            grid-template-columns: 1fr;
+          }
+          
+          .leadership-stats {
+            gap: 2rem;
+          }
+          
+          .experience-footer {
+            flex-direction: column;
+            align-items: flex-start;
+          }
+          
+          .impact-stats {
+            gap: 1rem;
+          }
+        }
+    </style>
+</head>
+<body>
+    <div class="portfolio-container">
+        <!-- Header/Navigation -->
+        <header class="glass-header">
+            <div class="container">
+                <h1 class="nav-title">Cynthia Armstrong</h1>
+                <a href="https://customer-assets.emergentagent.com/job_site-publisher-6/artifacts/gcdqup34_Cynthia_Resume%28g2%29.pdf"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn-primary">
+                    Download Resume
+                </a>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Cynthia Armstrong</h1>
+                    <h2 class="hero-subtitle typewriter">
+                        <span id="typewriter-text"></span>
+                        <span class="cursor">|</span>
+                    </h2>
+                    <div class="contact-info">
+                        <a href="mailto:duskycynthia26@gmail.com" class="contact-link">
+                            duskycynthia26@gmail.com
+                        </a>
+                        <span class="divider">|</span>
+                        <span class="phone">9345515201</span>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="mailto:duskycynthia26@gmail.com" class="btn-primary">
+                            Get In Touch
+                        </a>
+                        <a href="https://www.linkedin.com/in/cynthia-a-97600b24a/" 
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-secondary">
+                            LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section class="about-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">About Me</h2>
+                    <p class="section-subtitle">Passionate about turning data into strategic advantage</p>
+                </div>
+                
+                <div class="about-content">
+                    <div class="about-text">
+                        <p class="about-description">
+                            Passionate B.Tech Information Technology graduate from PSG College of Technology with hands-on experience in automation testing at Titan Company Ltd. Specializing in transforming complex data into actionable business insights through advanced analytics, machine learning, and interactive visualizations. Proven track record in building scalable dashboards, optimizing processes, and leading high-impact social initiatives.
+                        </p>
+                    </div>
+
+                    <div class="specializations-grid">
+                        <div class="specialization-card glass-card">
+                            <h3>Core Focus</h3>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Data Analytics</span>
+                                <span class="skill-tag">Business Intelligence</span>
+                                <span class="skill-tag">Machine Learning</span>
+                                <span class="skill-tag">Data Visualization</span>
+                            </div>
+                        </div>
+                        <div class="specialization-card glass-card">
+                            <h3>Proven Results</h3>
+                            <div class="results-stats">
+                                <div class="stat">
+                                    <span class="stat-number">87%</span>
+                                    <span class="stat-label">ML Accuracy</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-number">20%</span>
+                                    <span class="stat-label">Efficiency Gain</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="specialization-card glass-card">
+                            <h3>Growth Mindset</h3>
+                            <div class="cert-highlight">
+                                <span class="cert-number">6</span>
+                                <span class="cert-text">Industry Certifications</span>
+                                <span class="cert-source">Google, IBM, Udemy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Professional Experience -->
+        <section class="experience-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Professional Experience</h2>
+                    <p class="section-subtitle">Building expertise through hands-on industry experience</p>
+                </div>
+                
+                <div class="experience-card glass-card">
+                    <div class="experience-header">
+                        <div class="job-info">
+                            <h3 class="job-title">Automation Testing Intern</h3>
+                            <h4 class="company">Titan Company Ltd</h4>
+                            <span class="job-type">Internship</span>
+                        </div>
+                        <div class="job-duration">May 2024 - June 2024</div>
+                    </div>
+
+                    <div class="achievements">
+                        <h5>Key Achievements</h5>
+                        <div class="achievement-grid">
+                            <div class="achievement-item">
+                                <span>20% efficiency improvement through systematic defect tracking</span>
+                            </div>
+                            <div class="achievement-item">
+                                <span>25+ critical defects tracked and resolved</span>
+                            </div>
+                            <div class="achievement-item">
+                                <span>Comprehensive testing documentation created</span>
+                            </div>
+                            <div class="achievement-item">
+                                <span>Cross-functional team collaboration</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="experience-footer">
+                        <div class="tech-stack">
+                            <span class="tech-tag">UFT</span>
+                            <span class="tech-tag">Software Testing</span>
+                            <span class="tech-tag">Documentation</span>
+                            <span class="tech-tag">Quality Assurance</span>
+                        </div>
+                        <div class="impact-stats">
+                            <div class="impact-stat">
+                                <span class="impact-number">25+</span>
+                                <span class="impact-label">Defects Resolved</span>
+                            </div>
+                            <div class="impact-stat">
+                                <span class="impact-number">20%</span>
+                                <span class="impact-label">Efficiency Boost</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects -->
+        <section class="projects-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Featured Projects</h2>
+                    <p class="section-subtitle">Data-driven solutions solving real-world business challenges</p>
+                </div>
+                
+                <!-- Project Filters -->
+                <div class="project-filters">
+                    <button class="filter-btn active" onclick="filterProjects('All Projects')">All Projects</button>
+                    <button class="filter-btn" onclick="filterProjects('Machine Learning')">Machine Learning</button>
+                    <button class="filter-btn" onclick="filterProjects('Business Intelligence')">Business Intelligence</button>
+                    <button class="filter-btn" onclick="filterProjects('Data Visualization')">Data Visualization</button>
+                    <button class="filter-btn" onclick="filterProjects('AI Research')">AI Research</button>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="projects-grid" id="projects-grid">
+                    <!-- Projects will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Expertise -->
+        <section class="skills-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Technical Expertise</h2>
+                    <p class="section-subtitle">Comprehensive skill set spanning analytics, programming, and leadership</p>
+                </div>
+                
+                <!-- Skill Tabs -->
+                <div class="skill-tabs">
+                    <button class="skill-tab active" onclick="showSkills('Programming & Tools')">Programming & Tools</button>
+                    <button class="skill-tab" onclick="showSkills('Data Analytics')">Data Analytics</button>
+                    <button class="skill-tab" onclick="showSkills('Business Tools')">Business Tools</button>
+                    <button class="skill-tab" onclick="showSkills('Soft Skills')">Soft Skills</button>
+                </div>
+
+                <!-- Skills Display -->
+                <div class="skills-grid" id="skills-grid">
+                    <!-- Skills will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section class="education-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Education</h2>
+                    <p class="section-subtitle">Strong academic foundation in Information Technology</p>
+                </div>
+                
+                <div class="education-card glass-card">
+                    <div class="education-header">
+                        <div class="degree-info">
+                            <span class="education-badge">Graduate</span>
+                            <h3 class="degree-title">Bachelor of Technology in Information Technology</h3>
+                            <h4 class="institution">PSG College of Technology</h4>
+                            <p class="location">Coimbatore, Tamil Nadu</p>
+                        </div>
+                        <div class="education-duration">September 2022 - May 2025</div>
+                    </div>
+
+                    <div class="academic-focus">
+                        <h5>Academic Focus</h5>
+                        <div class="focus-areas">
+                            <span class="focus-tag">Data Structures & Algorithms</span>
+                            <span class="focus-tag">Database Management</span>
+                            <span class="focus-tag">Software Engineering</span>
+                            <span class="focus-tag">Machine Learning</span>
+                            <span class="focus-tag">Web Technologies</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section class="certifications-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Certifications</h2>
+                    <p class="section-subtitle">Industry-recognized credentials from leading technology companies</p>
+                </div>
+                
+                <div class="certifications-grid">
+                    <div class="certification-card glass-card">
+                        <div class="cert-content">
+                            <p class="cert-text">Foundations: Data, Data, Everywhere by Google (2024)</p>
+                        </div>
+                    </div>
+                    <div class="certification-card glass-card">
+                        <div class="cert-content">
+                            <p class="cert-text">SQL: MySQL for Data Analytics and Business Intelligence by Udemy (2024)</p>
+                        </div>
+                    </div>
+                    <div class="certification-card glass-card">
+                        <div class="cert-content">
+                            <p class="cert-text">Statistics for Data Science and Business Analysis by Udemy (2024)</p>
+                        </div>
+                    </div>
+                    <div class="certification-card glass-card">
+                        <div class="cert-content">
+                            <p class="cert-text">Databases and SQL for Data Science with Python by IBM (2024)</p>
+                        </div>
+                    </div>
+                    <div class="certification-card glass-card">
+                        <div class="cert-content">
+                            <p class="cert-text">Data Analysis with Python by IBM (2024)</p>
+                        </div>
+                    </div>
+                    <div class="certification-card glass-card">
+                        <div class="cert-content">
+                            <p class="cert-text">Excel Basics for Data Analysis by IBM (2023)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Leadership -->
+        <section class="leadership-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Community Leadership</h2>
+                    <p class="section-subtitle">Driving social impact through leadership and community engagement</p>
+                </div>
+                
+                <div class="leadership-grid">
+                    <div class="leadership-card glass-card">
+                        <span class="leadership-badge">Leadership Role</span>
+                        <h3 class="leadership-title">President</h3>
+                        <h4 class="organization">Youth United Council of India</h4>
+                        <p class="leadership-duration">2022 - 2023</p>
+                        <p class="leadership-description">
+                            Led volunteering initiatives, coordinated social impact programs, and mentored new members
+                        </p>
+                        <div class="impact-summary">
+                            <h5>Impact Achieved</h5>
+                            <p>Organized 5+ social impact programs, mentored 15+ young volunteers</p>
+                        </div>
+                    </div>
+
+                    <div class="leadership-card glass-card">
+                        <span class="leadership-badge member">Active Member</span>
+                        <h3 class="leadership-title">Girl Up - NGO</h3>
+                        <h4 class="organization">Women Empowerment</h4>
+                        <p class="leadership-duration">2021 - 2023</p>
+                        <p class="leadership-description">
+                            Participated in various women empowerment and awareness events
+                        </p>
+                        <div class="impact-summary">
+                            <h5>Impact Achieved</h5>
+                            <p>Contributed to 8+ women empowerment initiatives, reached 100+ beneficiaries</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leadership-stats">
+                    <div class="leadership-stat">
+                        <span class="stat-number">115+</span>
+                        <span class="stat-label">People Impacted</span>
+                    </div>
+                    <div class="leadership-stat">
+                        <span class="stat-number">13+</span>
+                        <span class="stat-label">Programs Organized</span>
+                    </div>
+                    <div class="leadership-stat">
+                        <span class="stat-number">2 Years</span>
+                        <span class="stat-label">Leadership Experience</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer-section">
+            <div class="container">
+                <div class="footer-content">
+                    <a href="https://customer-assets.emergentagent.com/job_site-publisher-6/artifacts/gcdqup34_Cynthia_Resume%28g2%29.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-primary">
+                        Download Resume
+                    </a>
+                    <p class="copyright">© 2025 Cynthia Armstrong. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Data
+        const projects = [
+            {
+                id: 1,
+                title: 'House Price Prediction',
+                description: 'Advanced predictive analytics model for real estate valuation',
+                category: 'Machine Learning',
+                tags: ['Python', 'Machine Learning', 'Git'],
+                stats: ['87% Model Accuracy', '15+ Features Analyzed'],
+                github: 'https://github.com/cynthia26-lang/house-price-prediction.git'
+            },
+            {
+                id: 2,
+                title: 'HR Analytics Dashboard',
+                description: 'Interactive workforce analytics platform for strategic HR decision-making',
+                category: 'Business Intelligence',
+                tags: ['Power BI', 'Git', 'DAX'],
+                stats: ['12+ Interactive Filters', '50+ HR Insights'],
+                github: 'https://github.com/cynthia26-lang/HR-Analytics-Dashboard-PowerBI.git'
+            },
+            {
+                id: 3,
+                title: 'Employee Analytics Dashboard',
+                description: 'Enterprise-scale employee data analysis platform',
+                category: 'Data Visualization',
+                tags: ['SQL', 'Tableau', 'Git'],
+                stats: ['300K+ Records Processed', '15+ Stakeholders Served'],
+                github: 'https://github.com/cynthia26-lang/Employee-Analytics-SQL-Tableau.git'
+            },
+            {
+                id: 4,
+                title: 'Optic Disc Localisation',
+                description: 'Advanced medical image analysis using quantum-inspired optimization',
+                category: 'AI Research',
+                tags: ['Python', 'Quantum-inspired Algorithms', 'Medical Imaging'],
+                stats: ['15% Accuracy Improvement', '2x Faster Processing Speed'],
+                github: null
+            }
+        ];
+
+        const skills = {
+            'Programming & Tools': ['SQL (MySQL)', 'Python', 'Java', 'C++', 'PHP', 'XML'],
+            'Data Analytics': ['Statistical Analysis', 'Data Mining', 'Predictive Modeling', 'A/B Testing', 'Time Series Analysis', 'Regression Analysis'],
+            'Business Tools': ['Power BI', 'Tableau', 'Excel', 'Google Analytics', 'Jupyter Notebook', 'R Studio'],
+            'Soft Skills': ['Leadership', 'Communication', 'Problem Solving', 'Team Collaboration', 'Project Management', 'Critical Thinking']
+        };
+
+        // State
+        let activeFilter = 'All Projects';
+        let activeSkillTab = 'Programming & Tools';
+
+        // Typewriter Effect
+        const fullText = "Future-Ready Data Analyst | Business Intelligence Enthusiast | Problem Solver";
+        let currentIndex = 0;
+
+        function typeWriter() {
+            const typewriterElement = document.getElementById('typewriter-text');
+            if (currentIndex < fullText.length) {
+                typewriterElement.textContent = fullText.slice(0, currentIndex + 1);
+                currentIndex++;
+                setTimeout(typeWriter, 80);
+            }
+        }
+
+        // Category Colors
+        function getCategoryColor(category) {
+            const colors = {
+                'Machine Learning': 'badge-blue',
+                'Business Intelligence': 'badge-green',
+                'Data Visualization': 'badge-purple',
+                'AI Research': 'badge-pink'
+            };
+            return colors[category] || 'badge-gray';
+        }
+
+        // Filter Projects
+        function filterProjects(filter) {
+            activeFilter = filter;
+            
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent === filter) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Filter and render projects
+            const filteredProjects = filter === 'All Projects' 
+                ? projects 
+                : projects.filter(project => project.category === filter);
+            
+            renderProjects(filteredProjects);
+        }
+
+        // Render Projects
+        function renderProjects(projectsToRender) {
+            const projectsGrid = document.getElementById('projects-grid');
+            
+            projectsGrid.innerHTML = projectsToRender.map(project => `
+                <div class="project-card glass-card">
+                    <div class="project-header">
+                        <span class="category-badge ${getCategoryColor(project.category)}">
+                            ${project.category}
+                        </span>
+                    </div>
+                    
+                    <h3 class="project-title">${project.title}</h3>
+                    <p class="project-description">${project.description}</p>
+                    
+                    <div class="project-tags">
+                        ${project.tags.slice(0, 3).map(tag => `<span class="project-tag">${tag}</span>`).join('')}
+                        ${project.tags.length > 3 ? `<span class="project-tag">+${project.tags.length - 3} more</span>` : ''}
+                    </div>
+
+                    <div class="project-stats">
+                        ${project.stats.map(stat => `
+                            <div class="project-stat">
+                                <span class="stat-value">${stat.split(' ')[0]}</span>
+                                <span class="stat-desc">${stat.split(' ').slice(1).join(' ')}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="project-actions">
+                        ${project.github ? 
+                            `<a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="flex: 1; text-align: center;">
+                                View on GitHub
+                            </a>` :
+                            `<div class="no-github-notice">
+                                Private Research Project
+                            </div>`
+                        }
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Show Skills
+        function showSkills(category) {
+            activeSkillTab = category;
+            
+            // Update active skill tab
+            document.querySelectorAll('.skill-tab').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent === category) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Render skills
+            const skillsGrid = document.getElementById('skills-grid');
+            skillsGrid.innerHTML = skills[category].map(skill => `
+                <div class="skill-item glass-card">${skill}</div>
+            `).join('');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            typeWriter();
+            renderProjects(projects);
+            
+            // Initialize skills - find and activate the first tab
+            const firstSkillTab = document.querySelector('.skill-tab');
+            if (firstSkillTab) {
+                firstSkillTab.classList.add('active');
+            }
+            showSkills('Programming & Tools');
+        });
+    </script>
+</body>
+</html>
